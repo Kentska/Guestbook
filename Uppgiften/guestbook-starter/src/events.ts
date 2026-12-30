@@ -2,6 +2,7 @@ import {
   createGuestbookEntry,
   addGuestbookEntry,
   guestbookEntries,
+  removeGuestbookEntry,
 } from "./guestbook.js";
 
 import { renderEntries } from "./render.js";
@@ -42,5 +43,22 @@ export function setupEvents(): void {
     addGuestbookEntry(entry);
     renderEntries(guestbookEntries);
     form.reset();
+  });
+
+  const list =
+    document.querySelector<HTMLUListElement>("#entry-list");
+  if (!list) {
+    throw new Error(
+      "Kunde inte hitta listan för gästboken",
+    );
+  }
+  list.addEventListener("click", (event) => {
+    if (!(event.target instanceof HTMLButtonElement))
+      return;
+    const button = event.target;
+    const id = button.dataset.id;
+    if (!id) return;
+    removeGuestbookEntry(id);
+    renderEntries(guestbookEntries);
   });
 }

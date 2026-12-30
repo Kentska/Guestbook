@@ -19,3 +19,12 @@ export function addGuestbookEntry(
 ): void {
   guestbookEntries.push(entry);
 }
+
+export function removeGuestbookEntry(id: string): void {
+  const index = guestbookEntries.findIndex(
+    (entry) => entry.id === id,
+  );
+  if (index !== -1) {
+    guestbookEntries.splice(index, 1);
+  }
+}
